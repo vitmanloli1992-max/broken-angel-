@@ -53,6 +53,11 @@
       box-sizing: border-box;
       scrollbar-width: thin;
       scrollbar-color: #3a2d3d #08070b;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, label, input, textarea, select {
+      touch-action: manipulation;
     }
 
     body {
@@ -260,14 +265,14 @@
 <body class="min-h-screen relative selection:bg-crimson selection:text-parchment">
 
   <!-- Interactive Falling Feathers & Dust Canvas -->
-  <canvas id="feathersCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+  <canvas id="feathersCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" style="pointer-events: none;"></canvas>
 
   <!-- Subtle Porcelain Vignette Layer -->
-  <div class="fixed inset-0 porcelain-crackle pointer-events-none z-0"></div>
+  <div class="fixed inset-0 porcelain-crackle pointer-events-none z-0" style="pointer-events: none;"></div>
 
   <!-- ENTRANCE CURTAIN OVERLAY (Unlocks Audio & Starts Feather Quill Animation) -->
-  <div id="entranceOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#060509]/95 backdrop-blur-md transition-opacity duration-1000 px-6 text-center">
-    <div class="max-w-md w-full lace-frame rounded-2xl bg-charcoal/90 p-8 sm:p-10 flex flex-col items-center">
+  <div id="entranceOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#060509]/95 backdrop-blur-md transition-opacity duration-700 px-6 text-center">
+    <div class="max-w-md w-full lace-frame rounded-2xl bg-charcoal/90 p-8 sm:p-10 flex flex-col items-center relative z-10">
       <!-- Broken Halo & Wing Emblem -->
       <svg class="w-20 h-20 text-pewter/80 mb-5 drop-shadow-[0_0_12px_rgba(231,223,213,0.25)]" viewBox="0 0 100 100" fill="none">
         <ellipse cx="50" cy="20" rx="22" ry="6" stroke="currentColor" stroke-width="1.4" stroke-dasharray="36 6 18 5" />
@@ -282,11 +287,11 @@
         «Где застыли фарфоровые слёзы, звучит старая шкатулка и падают чёрные перья...»
       </p>
 
-      <button id="enterSanctuaryBtn" class="group relative inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-gradient-to-b from-[#231926] to-[#120d14] border border-pewter/40 text-parchment font-serif text-lg tracking-widest uppercase hover:border-parchment/80 hover:shadow-[0_0_25px_rgba(110,35,54,0.65)] transition-all duration-500 cursor-pointer">
+      <button type="button" id="enterSanctuaryBtn" class="group relative z-20 inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-b from-[#231926] to-[#120d14] border border-pewter/40 text-parchment font-serif text-lg tracking-widest uppercase hover:border-parchment/80 active:scale-95 hover:shadow-[0_0_25px_rgba(110,35,54,0.65)] transition-all duration-300 cursor-pointer">
         <i data-lucide="feather" class="w-4 h-4 text-roseDust group-hover:rotate-12 transition-transform"></i>
         <span>Открыть врата</span>
       </button>
-      <span class="mt-4 text-xs text-pewter/50 italic">Нажмите, чтобы пробудить мелодию колыбельной</span>
+      <span class="mt-4 text-xs text-pewter/50 italic">Нажмите, чтобы пробудить мелодию обители</span>
     </div>
   </div>
 
@@ -333,7 +338,7 @@
           Хроники фарфоровой куклы, потерявшей крылья в сумерках XIX столетия
         </p>
 
-        <button id="replayQuillBtn" class="mt-3 text-xs text-pewter/60 hover:text-parchment inline-flex items-center gap-1.5 transition-colors cursor-pointer">
+        <button type="button" id="replayQuillBtn" class="mt-3 px-3 py-1.5 text-xs text-pewter/60 hover:text-parchment inline-flex items-center gap-1.5 transition-colors cursor-pointer">
           <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
           <span>Переписать пером</span>
         </button>
@@ -366,7 +371,7 @@
 
         <div class="mt-6 flex items-center justify-center gap-4">
           <span class="h-px w-12 bg-pewter/25"></span>
-          <button id="replayTombstoneBtn" class="text-xs uppercase tracking-widest text-pewter/65 hover:text-parchment transition-colors flex items-center gap-1.5 cursor-pointer">
+          <button type="button" id="replayTombstoneBtn" class="px-3 py-1.5 text-xs uppercase tracking-widest text-pewter/65 hover:text-parchment transition-colors flex items-center gap-1.5 cursor-pointer">
             <i data-lucide="sparkles" class="w-3.5 h-3.5 text-roseDust"></i>
             <span>Проявить надпись</span>
           </button>
@@ -402,10 +407,10 @@
 
             <div class="min-w-0 flex-1">
               <p id="trackTitleDisplay" class="font-serif text-lg font-semibold text-parchment truncate">
-                Sleep On, Sweet Little Child
+                Antihoney — Dove (Doll Ver.)
               </p>
               <p id="trackSubtitleDisplay" class="text-xs italic text-pewter/70 truncate">
-                Синтезатор старой шкатулки и виниловый треск
+                Главный трек обители (dove.mp3)
               </p>
               <div id="visualizerBars" class="mt-2.5 flex items-end gap-1 h-4">
                 <span class="w-1 bg-roseDust/70 rounded-full h-1.5 transition-all duration-150"></span>
@@ -421,9 +426,5 @@
           </div>
 
           <div class="flex items-center justify-between gap-3 mt-4">
-            <button id="toggleMusicBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-crimson/70 to-[#3d1623] hover:from-crimson hover:to-[#4f1c2d] border border-roseDust/40 text-parchment font-serif text-base flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg">
-              <i id="playIcon" data-lucide="play" class="w-4 h-4"></i>
-              <span id="playBtnLabel">Завести шкатулку</span>
-            </button>
-
-            <button id="toggleCrackleBtn" title="Треск старой пластинки" class="p-2.5 rounded-xl bg-obsidian/80 border border-pewter/25 text-pewter hover:text-parchment transition-colors cursor-p
+            <button type="button" id="toggleMusicBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-crimson/70 to-[#3d1623] hover:from-crimson hover:to-[#4f1c2d] border border-roseDust/40 text-parchment font-serif text-base flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg">
+              <i id="playIcon" data-lucide="play" class="w-4 h
