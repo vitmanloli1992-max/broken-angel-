@@ -270,33 +270,8 @@
   <!-- Subtle Porcelain Vignette Layer -->
   <div class="fixed inset-0 porcelain-crackle pointer-events-none z-0" style="pointer-events: none;"></div>
 
-  <!-- ENTRANCE CURTAIN OVERLAY (Unlocks Audio & Starts Feather Quill Animation) -->
-  <div id="entranceOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#060509]/95 backdrop-blur-md transition-opacity duration-700 px-6 text-center">
-    <div class="max-w-md w-full lace-frame rounded-2xl bg-charcoal/90 p-8 sm:p-10 flex flex-col items-center relative z-10">
-      <!-- Broken Halo & Wing Emblem -->
-      <svg class="w-20 h-20 text-pewter/80 mb-5 drop-shadow-[0_0_12px_rgba(231,223,213,0.25)]" viewBox="0 0 100 100" fill="none">
-        <ellipse cx="50" cy="20" rx="22" ry="6" stroke="currentColor" stroke-width="1.4" stroke-dasharray="36 6 18 5" />
-        <path d="M48 36 C30 28, 12 40, 14 64 C24 56, 34 55, 42 60 C30 66, 24 76, 26 86 C38 78, 46 70, 49 58" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M52 36 C70 28, 88 40, 86 64 C76 56, 66 55, 58 60 C70 66, 76 76, 74 86 C62 78, 54 70, 51 58" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M50 66 C50 66, 46 73, 46 76 A4 4 0 0 0 54 76 C54 73, 50 66, 50 66 Z" fill="#6e2336" stroke="#e7dfd5" stroke-width="0.8"/>
-      </svg>
-
-      <p class="text-xs uppercase tracking-[0.35em] text-pewter/70 mb-2">XIX Century Porcelain Sanctuary</p>
-      <h2 class="font-gothic text-2xl sm:text-3xl text-parchment tracking-wider mb-3">Обитель Сломанного Ангела</h2>
-      <p class="text-base sm:text-lg italic text-pewter/85 mb-8 leading-relaxed">
-        «Где застыли фарфоровые слёзы, звучит старая шкатулка и падают чёрные перья...»
-      </p>
-
-      <button type="button" id="enterSanctuaryBtn" class="group relative z-20 inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-b from-[#231926] to-[#120d14] border border-pewter/40 text-parchment font-serif text-lg tracking-widest uppercase hover:border-parchment/80 active:scale-95 hover:shadow-[0_0_25px_rgba(110,35,54,0.65)] transition-all duration-300 cursor-pointer">
-        <i data-lucide="feather" class="w-4 h-4 text-roseDust group-hover:rotate-12 transition-transform"></i>
-        <span>Открыть врата</span>
-      </button>
-      <span class="mt-4 text-xs text-pewter/50 italic">Нажмите, чтобы пробудить мелодию обители</span>
-    </div>
-  </div>
-
   <!-- MAIN CONTENT WRAPPER -->
-  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
 
     <!-- 1. HEADER: ANIMATED FEATHER QUILL CALLIGRAPHY "Broken Angel" -->
     <header id="heroHeader" class="pt-10 sm:pt-14 pb-8 flex flex-col items-center text-center relative">
@@ -410,7 +385,7 @@
                 Antihoney — Dove (Doll Ver.)
               </p>
               <p id="trackSubtitleDisplay" class="text-xs italic text-pewter/70 truncate">
-                Главный трек обители (dove.mp3)
+                Механическая колыбельная обители
               </p>
               <div id="visualizerBars" class="mt-2.5 flex items-end gap-1 h-4">
                 <span class="w-1 bg-roseDust/70 rounded-full h-1.5 transition-all duration-150"></span>
@@ -427,4 +402,47 @@
 
           <div class="flex items-center justify-between gap-3 mt-4">
             <button type="button" id="toggleMusicBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-crimson/70 to-[#3d1623] hover:from-crimson hover:to-[#4f1c2d] border border-roseDust/40 text-parchment font-serif text-base flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg">
-              <i id="playIcon" data-lucide="play" class="w-4 h
+              <i id="playIcon" data-lucide="play" class="w-4 h-4"></i>
+              <span id="playBtnText">Завести механизм</span>
+            </button>
+
+            <label class="py-2.5 px-3.5 rounded-xl bg-ash/90 hover:bg-ash border border-pewter/25 text-pewter hover:text-parchment text-xs flex items-center gap-1.5 cursor-pointer transition-colors" title="Загрузить свой MP3/WAV файл">
+              <i data-lucide="upload" class="w-4 h-4 text-roseDust"></i>
+              <span>Файл</span>
+              <input type="file" id="customAudioInput" accept="audio/*" class="hidden" />
+            </label>
+          </div>
+          <audio id="customAudioElement" class="hidden"></audio>
+        </div>
+
+        <div class="mt-5 pt-3 border-t border-pewter/10 flex items-center justify-between text-xs text-pewter/65">
+          <span>Громкость цилиндра</span>
+          <input id="volumeSlider" type="range" min="0" max="1" step="0.02" value="0.45" class="w-32 accent-[#9e5869] cursor-pointer" />
+        </div>
+      </div>
+
+      <!-- Right: Detuned Antique Upright Piano (7 cols) -->
+      <div class="lg:col-span-7 lace-frame rounded-2xl bg-charcoal/85 p-6 flex flex-col justify-between">
+        <div class="flex items-center justify-between border-b border-pewter/15 pb-3 mb-4">
+          <div class="flex items-center gap-2">
+            <i data-lucide="piano" class="w-4 h-4 text-roseDust"></i>
+            <h3 class="font-gothic text-sm tracking-wider uppercase text-parchment">Расстроенное Фортепиано</h3>
+          </div>
+          <span class="text-xs italic text-pewter/65">Клавиши A–L, W, E, T, Y, U</span>
+        </div>
+
+        <div class="relative bg-[#0c0a10] p-3 pt-5 rounded-xl border border-pewter/20 shadow-inner select-none overflow-x-auto">
+          <div id="pianoKeyboard" class="relative flex h-44 min-w-[460px]"></div>
+        </div>
+
+        <p class="mt-3 text-xs italic text-pewter/60 text-center">
+          Слегка расстроенные струны с призвуком старого дерева и реверберацией зала
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. MORUTE / GOTHIC PHOTO GALLERY WITH FILTERS & CANDLE -->
+    <section class="my-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+      <!-- Gallery & Filter Studio (8 cols) -->
+      <div class="lg:col-span-8 lace-frame rounded-2xl bg-charcoal/85 p-6">
